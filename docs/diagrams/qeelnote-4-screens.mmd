@@ -1,0 +1,14 @@
+flowchart TB
+  CONF["Confluence app nav"] --> REG["S1 Decision Register<br/>confluence:globalPage<br/>search · filters · timeline view"]
+  REG --> DET["S2 Decision Detail<br/>statement · rationale · alternatives<br/>context graph · sources · history"]
+  REG --> INB["S3 Suggestions Inbox<br/>AI-found decisions · confirm / edit / dismiss"]
+  REG --> CF["S4 Conflicts & Stale<br/>side-by-side compare · resolve"]
+  PAGE["Confluence page"] --> BY["S5 Byline item<br/>'3 decisions on this page'"]
+  BY --> REC["S6 Record Decision modal"]
+  ISS["Jira issue"] --> PAN["S7 Issue panel<br/>decisions affecting this work"]
+  PAN --> REC
+  REG --> SET["S8 Settings<br/>spaces to scan · review cadence · topics"]
+  ROVO["Rovo chat"] --> ASK["Ask Qeelnote agent"]
+  ASK -.-> DET
+  classDef core fill:#0C66E4,color:#fff,stroke:#0C66E4
+  class REG,DET,INB core

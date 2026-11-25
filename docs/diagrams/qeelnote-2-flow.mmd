@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  participant E as Editor (Confluence)
+  participant T as Scanner (scheduled)
+  participant L as Extractor (Forge LLM)
+  participant I as Suggestions inbox
+  participant O as Decision owner
+  participant R as Registry
+  participant C as Conflict checker
+  participant G as Teamwork Graph
+  participant Q as Teammate in Rovo
+  E->>E: publishes "Q1 pricing sync" notes
+  T->>T: finds pages updated since last run
+  T->>L: page text chunks
+  L-->>T: "We will drop the free tier from Feb 1" (confidence 0.86)
+  T->>I: create suggestion + source excerpt
+  I->>O: badge + mention on page
+  O->>R: confirm, add rationale + alternatives
+  R->>C: compare with active decisions on topic "pricing"
+  C-->>R: possible conflict with QN-4 "keep free tier for NGOs"
+  R->>O: flag conflict, ask: supersede or scope?
+  O->>R: QN-4 partially superseded
+  R->>G: push decision object (connector)
+  Q->>R: "Why did we drop the free tier?"
+  R-->>Q: answer + QN-12 + source page + who decided
