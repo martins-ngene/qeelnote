@@ -1,0 +1,36 @@
+{
+  "name": "qeelnote",
+  "version": "0.1.0",
+  "description": "Qeelnote — The wise memory of every decision your team makes (Atlassian Forge)",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "review:gates": "tsx scripts/review-gates.ts",
+    "seed:northwind": "tsx scripts/seed-northwind.ts",
+    "seed:dry-run": "tsx scripts/seed-northwind.ts --dry-run",
+    "twg:queries": "tsx scripts/register-persisted-queries.ts --print",
+    "verify": "npm run typecheck && npm test && npm run review:gates"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/events": "^3.0.13",
+    "@forge/kvs": "^2.1.5",
+    "@forge/llm": "^1.1.2",
+    "@forge/resolver": "^2.0.2",
+    "@forge/sql": "^4.0.13",
+    "@forge/teamwork-graph": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "yaml": "^2.6.1"
+  }
+}
