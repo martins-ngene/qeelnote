@@ -1,0 +1,7 @@
+{
+  "name": "panel-ui",
+  "private": true,
+  "scripts": {
+    "build": "vite build --base ./ --outDir build"
+  }
+}
