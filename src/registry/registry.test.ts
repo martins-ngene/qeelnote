@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { buildWeeklyDigestContent, exportDecisionsToCsv } from './exporters.js';
+import { buildWeeklyDigestContent, exportDecisionsToCsv } from './exporters';
 import {
   extractConfluencePageId,
   extractJiraIssueKey,
   PermissiveTestPermissionChecker,
   redactDecisionForViewer
-} from './permissions.js';
+} from './permissions';
 import {
   InMemoryKeyValueStore,
   KvsDecisionRepository,
   normalizeStatementHash
-} from './repository.js';
-import { computeSpaceHealthScore, evaluateDecisionStaleness } from './staleness.js';
-import { computeNextDecisionStatus } from './status-machine.js';
+} from './repository';
+import { computeSpaceHealthScore, evaluateDecisionStaleness } from './staleness';
+import { computeNextDecisionStatus } from './status-machine';
 
 describe('Lane A: Status Machine', () => {
   it('enforces human confirmation before proposed becomes active', () => {

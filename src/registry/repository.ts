@@ -11,9 +11,9 @@
 import crypto from 'node:crypto';
 import kvs from '@forge/kvs';
 import { sql as defaultSqlClient, UpdateQueryResponse } from '@forge/sql';
-import { ensureForgeSqlSchema, SqlClientLike } from './sql-schema.js';
-import { evaluateDecisionStaleness, todayUtcDateString } from './staleness.js';
-import { computeNextDecisionStatus } from './status-machine.js';
+import { ensureForgeSqlSchema, SqlClientLike } from './sql-schema';
+import { evaluateDecisionStaleness, todayUtcDateString } from './staleness';
+import { computeNextDecisionStatus } from './status-machine';
 import {
   ConflictFlagDTO,
   ConflictSeverity,
@@ -42,7 +42,7 @@ import {
   TransitionDecisionInput,
   UpdateDecisionInput,
   UpdateSettingsInput
-} from './types.js';
+} from './types';
 
 export interface KeyValueStore {
   get<T>(key: string): Promise<T | undefined>;

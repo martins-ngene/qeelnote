@@ -1,0 +1,228 @@
+# Qeelnote — Validated Forge Manifest Template
+#
+# Ownership rule (AGENTS.md):
+#   Root `manifest.yml` is human-owned. Copy this template to `./manifest.yml`,
+#   replace the placeholder `app.id` ARI after running `forge register`, and run `forge lint`.
+#
+# Runs on Atlassian (RoA):
+#   Zero external egress (`permissions.external` and `remotes` are intentionally omitted).
+#   All AI calls run exclusively through Forge LLMs (`modules.llm`).
+
+app:
+  id: ari:cloud:ecosystem::app/75d6af5b-ea0d-4695-a2d2-8ef92a92053b
+  runtime:
+    name: nodejs22.x
+    memoryMB: 512
+    architecture: arm64
+
+modules:
+  confluence:globalPage:
+    - key: decision-register
+      title: Qeelnote Decisions
+      route: decision-register
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: register-ui-res
+      resolver:
+        function: registry-resolver-fn
+
+  confluence:contentBylineItem:
+    - key: page-decisions
+      title: Decisions
+      tooltip: Decisions and AI suggestions recorded on this page
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: byline-ui-res
+      resolver:
+        function: registry-resolver-fn
+
+  jira:issuePanel:
+    - key: issue-decisions
+      title: Qeelnote Decisions
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: panel-ui-res
+      viewportSize: medium
+      resolver:
+        function: registry-resolver-fn
+
+  rovo:agent:
+    - key: ask-qeelnote
+      name: Ask Qeelnote
+      description: Answers why decisions were made across Confluence and Jira with
+        verified sources.
+      prompt: >
+        You are Ask Qeelnote, the wise decision memory assistant for teams
+        working in Confluence and Jira. Ground every answer in confirmed
+        Qeelnote decisions retrieved via search-decisions and get-decision.
+        Always cite the Decision ID (e.g. QN-12), statement, rationale, decider,
+        date, primary source URL, and any scoped exceptions or supersede
+        history. Never invent unrecorded decisions. When logging a new decision
+        via log-decision, state clearly that it was saved as a proposed decision
+        awaiting human confirmation and share the confirm link.
+      conversationStarters:
+        - Why did we drop the free tier, and are there any exceptions?
+        - Why did we choose Paystack over Stripe for card payments?
+        - What is our current Q1 discount policy across Marketing and Sales?
+        - Log a proposed decision from our chat for human confirmation
+      actions:
+        - search-decisions
+        - get-decision
+        - log-decision
+
+  action:
+    - key: search-decisions
+      name: Search Qeelnote Decisions
+      function: rovo-search-fn
+      actionVerb: GET
+      description: Search confirmed team decisions by keyword, topic, status, or date range.
+      inputs:
+        query:
+          title: Search query
+          type: string
+          required: false
+          description: Keywords, vendor name, policy topic, or decision ID (e.g. QN-12).
+        topic:
+          title: Topic
+          type: string
+          required: false
+          description: Optional topic name filter such as Pricing, Vendor, or Policy.
+        fromDate:
+          title: From date
+          type: string
+          required: false
+          description: Optional start date filter in YYYY-MM-DD format.
+        toDate:
+          title: To date
+          type: string
+          required: false
+          description: Optional end date filter in YYYY-MM-DD format.
+
+    - key: get-decision
+      name: Get Qeelnote Decision Detail
+      function: rovo-get-decision-fn
+      actionVerb: GET
+      description: Retrieve full rationale, alternatives, source excerpts, conflicts,
+        and Teamwork Graph impact for a decision ID.
+      inputs:
+        decisionId:
+          title: Decision ID
+          type: string
+          required: true
+          description: The Qeelnote decision identifier such as QN-12.
+
+    - key: log-decision
+      name: Log Proposed Decision
+      function: rovo-log-decision-fn
+      actionVerb: CREATE
+      description: Draft a proposed decision from Rovo chat for human confirmation in
+        Qeelnote.
+      inputs:
+        title:
+          title: Decision title
+          type: string
+          required: true
+          description: Short summary title for the proposed decision.
+        statement:
+          title: Decision statement
+          type: string
+          required: true
+          description: Explicit commitment statement describing what is being proposed.
+        rationale:
+          title: Rationale
+          type: string
+          required: false
+          description: Context and reasoning behind the proposed decision.
+        topicName:
+          title: Topic name
+          type: string
+          required: false
+          description: Optional grouping topic (e.g. Pricing & Packaging).
+        relatedIssueKey:
+          title: Related Jira issue key
+          type: string
+          required: false
+          description: Optional Jira issue key affected by this proposal (e.g. NWT-14).
+        relatedPageUrl:
+          title: Related Confluence page URL
+          type: string
+          required: false
+          description: Optional Confluence page URL providing supporting context.
+
+  scheduledTrigger:
+    - key: scan-recent-content
+      function: scanner-scheduled-fn
+      interval: hour
+
+  trigger:
+    - key: on-page-updated
+      function: scanner-page-event-fn
+      events:
+        - avi:confluence:updated:page
+        - avi:confluence:created:page
+
+  consumer:
+    - key: extract-consumer
+      queue: extract-queue
+      function: extract-consumer-fn
+
+  # EAP Note (docs/forge-facts.md): Commented out until `graph:connector` EAP is enabled on the site;
+  # `src/graph/connector.ts` falls back automatically.
+  # graph:connector:
+  #   - key: decisions-connector
+  #     name: Qeelnote Decision Registry
+  #     icons:
+  #       light: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  #       dark: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  #     documentationLink: https://qeelnote.xyz/docs/setup
+  #     objectTypes:
+  #       - atlassian:document
+  #     datasource:
+  #       onConnectionChange:
+  #         function: connector-sync-fn
+
+  llm:
+    - key: qeelnote-llm
+      model:
+        - claude
+
+  sql:
+    - key: main
+      engine: mysql
+
+  function:
+    - key: registry-resolver-fn
+      handler: registry/resolvers.handler
+    - key: scanner-scheduled-fn
+      handler: scanner/scan.scheduledScanHandler
+    - key: scanner-page-event-fn
+      handler: scanner/scan.productEventScanHandler
+    - key: extract-consumer-fn
+      handler: extract/extract.extractQueueConsumerHandler
+    - key: rovo-search-fn
+      handler: rovo/actions.searchDecisionsAction
+    - key: rovo-get-decision-fn
+      handler: rovo/actions.getDecisionAction
+    - key: rovo-log-decision-fn
+      handler: rovo/actions.logDecisionAction
+
+resources:
+  - key: register-ui-res
+    path: static/register-ui/build
+  - key: byline-ui-res
+    path: static/byline-ui/build
+  - key: panel-ui-res
+    path: static/panel-ui/build
+
+permissions:
+  scopes:
+    - storage:app
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - read:confluence-content.summary
+    - read:jira-work
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:goal:atlassian
+    - read:graph:project:atlassian
+    - read:graph:project:jira
+    - read:graph:issue:jira
+    - read:graph:page:confluence

@@ -17,13 +17,13 @@ import {
   forgeKvsStore,
   getDefaultRepository,
   KeyValueStore
-} from '../registry/repository.js';
+} from '../registry/repository';
 import {
   chunkParagraphsByTokens,
   diffChangedParagraphs,
   MAX_CHUNK_TOKENS,
   matchesDecisionPreFilter
-} from './prefilter.js';
+} from './prefilter';
 
 export const EXTRACT_QUEUE_KEY = 'extract-queue';
 

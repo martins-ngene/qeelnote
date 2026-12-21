@@ -12,8 +12,8 @@
  */
 
 import type { types as TwgTypes } from '@forge/teamwork-graph';
-import { DecisionRepository, getDefaultRepository } from '../registry/repository.js';
-import { DecisionDTO } from '../registry/types.js';
+import { DecisionRepository, getDefaultRepository } from '../registry/repository';
+import { DecisionDTO } from '../registry/types';
 
 export const DEFAULT_CONNECTOR_CONNECTION_ID = 'qeelnote-decisions-connection';
 

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository.js';
+import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository';
 import {
   buildDecisionDocumentObject,
   pushDecisionToTeamworkGraph,
   TeamworkGraphConnectorClient
-} from './connector.js';
+} from './connector';
 import {
   getDecisionContext,
   suggestStakeholders,
   TeamworkGraphCaller
-} from './context.js';
+} from './context';
 
 describe('Lane C: Teamwork Graph Context & Stakeholder Suggestions (asUser)', () => {
   it('loads paginated team members, goals, projects, and work items and marks stale if decider left team', async () => {

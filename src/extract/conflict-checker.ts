@@ -9,15 +9,15 @@
  *    only when `conflict === true`.
  */
 
-import { DecisionRepository, getDefaultRepository } from '../registry/repository.js';
-import { ConflictFlagDTO, ConflictSeverity, DecisionDTO } from '../registry/types.js';
+import { DecisionRepository, getDefaultRepository } from '../registry/repository';
+import { ConflictFlagDTO, ConflictSeverity, DecisionDTO } from '../registry/types';
 import {
   DEFAULT_HAIKU_MODEL,
   defaultForgeLlmChat,
   extractAssistantText,
   extractResponseTokens,
   LlmChatCaller
-} from './extract.js';
+} from './extract';
 
 const STOPWORDS = new Set([
   'the',

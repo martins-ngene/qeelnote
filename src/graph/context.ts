@@ -10,15 +10,15 @@
  */
 
 import api, { route } from '@forge/api';
-import { DecisionRepository, getDefaultRepository } from '../registry/repository.js';
-import { evaluateDecisionStaleness } from '../registry/staleness.js';
+import { DecisionRepository, getDefaultRepository } from '../registry/repository';
+import { evaluateDecisionStaleness } from '../registry/staleness';
 import {
   DecisionDTO,
   DecisionGraphContextDTO,
   QeelnoteError,
   SuggestStakeholdersInput,
   SuggestStakeholdersOutput
-} from '../registry/types.js';
+} from '../registry/types';
 
 export const TWG_PAGE_SIZE = 25;
 export const TWG_MAX_PAGES = 4;

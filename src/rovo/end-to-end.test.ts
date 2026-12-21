@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { processExtractionChunk } from '../extract/extract.js';
-import { TeamworkGraphConnectorClient } from '../graph/connector.js';
-import { TeamworkGraphCaller } from '../graph/context.js';
-import { PermissiveTestPermissionChecker } from '../registry/permissions.js';
-import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository.js';
-import { createRegistryService } from '../registry/resolvers.js';
-import { runConfiguredScan } from '../scanner/scan.js';
+import { processExtractionChunk } from '../extract/extract';
+import { TeamworkGraphConnectorClient } from '../graph/connector';
+import { TeamworkGraphCaller } from '../graph/context';
+import { PermissiveTestPermissionChecker } from '../registry/permissions';
+import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository';
+import { createRegistryService } from '../registry/resolvers';
+import { runConfiguredScan } from '../scanner/scan';
 import {
   getDecisionAction,
   logDecisionAction,
   searchDecisionsAction
-} from './actions.js';
+} from './actions';
 
 describe('End-to-End Backend Flow (M3 Main User Flow: Scan -> Extract -> Confirm -> Conflict -> Scope -> TWG -> Rovo)', () => {
   it('executes the full Northwind Travel pricing scenario across Lanes A, B, C, and D', async () => {

@@ -16,9 +16,9 @@ import {
   DecisionRepository,
   getDefaultRepository,
   normalizeStatementHash
-} from '../registry/repository.js';
-import { estimateTokenCount, hasCommitmentLanguage } from '../scanner/prefilter.js';
-import { ExtractionQueuePayload } from '../scanner/scan.js';
+} from '../registry/repository';
+import { estimateTokenCount, hasCommitmentLanguage } from '../scanner/prefilter';
+import { ExtractionQueuePayload } from '../scanner/scan';
 
 export const DEFAULT_HAIKU_MODEL = 'claude-haiku-4-5-20251001';
 export const MIN_EXTRACTION_CONFIDENCE = 0.7;

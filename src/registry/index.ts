@@ -2,11 +2,11 @@
  * Lane A — Public Exports for Custom UI Type Imports & Forge Function Entrypoints
  */
 
-export * from './types.js';
-export * from './status-machine.js';
-export * from './staleness.js';
-export * from './sql-schema.js';
-export * from './repository.js';
-export * from './permissions.js';
-export * from './exporters.js';
-export { buildForgeResolver, createRegistryService, handler } from './resolvers.js';
+export * from './types';
+export * from './status-machine';
+export * from './staleness';
+export * from './sql-schema';
+export * from './repository';
+export * from './permissions';
+export * from './exporters';
+export { buildForgeResolver, createRegistryService, handler } from './resolvers';

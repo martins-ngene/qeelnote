@@ -14,7 +14,7 @@
  * human `confirm` transition (confirmedActorAccountId must be a real user accountId).
  */
 
-import { DecisionStatus, QeelnoteError, TransitionAction } from './types.js';
+import { DecisionStatus, QeelnoteError, TransitionAction } from './types';
 
 export type InternalStatusTransition = TransitionAction | 'mark_stale';
 

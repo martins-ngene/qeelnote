@@ -11,11 +11,11 @@
 import {
   diffChangedParagraphs,
   matchesDecisionPreFilter
-} from '../src/scanner/prefilter.js';
+} from '../src/scanner/prefilter';
 import {
   NORTHWIND_CONFLUENCE_PAGES,
   NORTHWIND_JIRA_ISSUES
-} from './northwind-seed-data.js';
+} from './northwind-seed-data';
 
 export interface SeedValidationSummary {
   totalPages: number;

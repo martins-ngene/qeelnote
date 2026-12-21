@@ -13,7 +13,7 @@ import {
   ExportDecisionsCsvOutput,
   GenerateWeeklyDigestOutput,
   QeelnoteError
-} from './types.js';
+} from './types';
 
 function escapeHtml(value: string): string {
   return value

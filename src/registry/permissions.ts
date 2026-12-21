@@ -8,7 +8,7 @@
  */
 
 import api, { route } from '@forge/api';
-import { DecisionDTO, DecisionSourceDTO } from './types.js';
+import { DecisionDTO, DecisionSourceDTO } from './types';
 
 export interface SourcePermissionChecker {
   canViewSource(source: DecisionSourceDTO): Promise<boolean>;

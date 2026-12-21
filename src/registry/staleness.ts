@@ -14,7 +14,7 @@ import {
   DecisionGraphContextDTO,
   SpaceHealthScoreDTO,
   StaleReason
-} from './types.js';
+} from './types';
 
 const CLOSED_GOAL_STATES = new Set([
   'completed',

@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository.js';
+import { InMemoryKeyValueStore, KvsDecisionRepository } from '../registry/repository';
 import {
   chunkParagraphsByTokens,
   diffChangedParagraphs,
   estimateTokenCount,
   hasCommitmentLanguage,
   matchesDecisionPreFilter
-} from '../scanner/prefilter.js';
+} from '../scanner/prefilter';
 import {
   ContentSourceAdapter,
   ExtractionQueuePayload,
   QueuePusher,
   runConfiguredScan,
   ScannedContentItem
-} from '../scanner/scan.js';
-import { checkConflictsForDecision, selectConflictCandidates } from './conflict-checker.js';
-import { processExtractionChunk } from './extract.js';
+} from '../scanner/scan';
+import { checkConflictsForDecision, selectConflictCandidates } from './conflict-checker';
+import { processExtractionChunk } from './extract';
 
 describe('Lane B: Pre-Filter, Diffing & Chunking', () => {
   it('matches genuine decision language and skips general chatter', () => {

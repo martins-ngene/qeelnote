@@ -13,7 +13,7 @@ import {
   CURATED_TEAM_IMPACT_QUERY,
   CURATED_WORK_ITEMS_BY_IDS_QUERY,
   TWG_PERSISTED_QUERY_KEYS
-} from '../src/graph/context.js';
+} from '../src/graph/context';
 
 export interface PersistedQueryRegistrationSpec {
   key: string;

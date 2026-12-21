@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PERSISTED_QUERY_SPECS } from './register-persisted-queries.js';
-import { runAllReviewGates } from './review-gates.js';
-import { validateNorthwindSeedDataset } from './seed-northwind.js';
+import { PERSISTED_QUERY_SPECS } from './register-persisted-queries';
+import { runAllReviewGates } from './review-gates';
+import { validateNorthwindSeedDataset } from './seed-northwind';
 
 describe('Scripts: Northwind Seed Dataset, Persisted Query Specs & Review Gates', () => {
   it('validates >= 10 pre-filter-discoverable Northwind decisions and planted contradictions', () => {

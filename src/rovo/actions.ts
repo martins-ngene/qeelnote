@@ -13,13 +13,13 @@
 import {
   getDecisionContext,
   GraphContextDependencies
-} from '../graph/context.js';
+} from '../graph/context';
 import {
   ForgeAsUserPermissionChecker,
   redactDecisionForViewer,
   SourcePermissionChecker
-} from '../registry/permissions.js';
-import { DecisionRepository, getDefaultRepository } from '../registry/repository.js';
+} from '../registry/permissions';
+import { DecisionRepository, getDefaultRepository } from '../registry/repository';
 import {
   ConflictFlagDTO,
   DecisionDTO,
@@ -27,7 +27,7 @@ import {
   DecisionStatus,
   QeelnoteError,
   SupersedeChainNodeDTO
-} from '../registry/types.js';
+} from '../registry/types';
 
 export interface RovoActionContext {
   accountId?: string;

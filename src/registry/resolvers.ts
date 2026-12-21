@@ -12,29 +12,29 @@ import Resolver, { Request } from '@forge/resolver';
 import {
   checkConflictsForDecision,
   CheckDecisionConflictsOptions
-} from '../extract/conflict-checker.js';
+} from '../extract/conflict-checker';
 import {
   pushDecisionToTeamworkGraph,
   PushDecisionConnectorOptions
-} from '../graph/connector.js';
+} from '../graph/connector';
 import {
   getDecisionContext,
   GraphContextDependencies,
   suggestStakeholders
-} from '../graph/context.js';
-import { runConfiguredScan, RunScanDependencies } from '../scanner/scan.js';
+} from '../graph/context';
+import { runConfiguredScan, RunScanDependencies } from '../scanner/scan';
 import {
   buildWeeklyDigestContent,
   exportDecisionsToCsv,
   publishWeeklyDigestToConfluence
-} from './exporters.js';
+} from './exporters';
 import {
   ForgeAsUserPermissionChecker,
   redactDecisionForViewer,
   SourcePermissionChecker
-} from './permissions.js';
-import { DecisionRepository, getDefaultRepository } from './repository.js';
-import { computeSpaceHealthScore } from './staleness.js';
+} from './permissions';
+import { DecisionRepository, getDefaultRepository } from './repository';
+import { computeSpaceHealthScore } from './staleness';
 import {
   ConflictFlagDTO,
   ConfirmSuggestionInput,
@@ -74,7 +74,7 @@ import {
   TriggerManualScanOutput,
   UpdateDecisionInput,
   UpdateSettingsInput
-} from './types.js';
+} from './types';
 
 export interface ResolverDependencies {
   repo?: DecisionRepository;
