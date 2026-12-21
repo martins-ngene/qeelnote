@@ -27,4 +27,4 @@ Qeelnote is provided on an "as-is" and "as-available" basis. Features relying on
 
 ## 5. Contact
 
-Questions regarding these terms may be sent to **support@qeelnote.xyz**.
+Questions regarding these terms may be sent to **martinsngene9@gmail.com**.

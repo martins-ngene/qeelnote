@@ -39,4 +39,4 @@ Qeelnote enforces Atlassian user permissions on read (`api.asUser()`):
 
 ## 5. Contact
 
-For privacy questions or data requests, contact **support@qeelnote.xyz**.
+For privacy questions or data requests, contact **martinsngene9@gmail.com**.

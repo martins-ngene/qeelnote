@@ -10,7 +10,7 @@ Need help installing Qeelnote, configuring scanned spaces, tuning your daily For
 
 ## Contact Channels
 
-- **Email:** **support@qeelnote.xyz**
+- **Email:** **martinsngene9@gmail.com**
 - **Target Response Window:** Within 1 business day (Monday–Friday, 09:00–18:00 WAT / UTC+1).
 
 ## Quick Troubleshooting

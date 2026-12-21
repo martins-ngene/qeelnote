@@ -65,7 +65,9 @@ const integrations = [
   { name: "Teamwork Graph", icon: imgIcon6 },
 ];
 
-const install = process.env.NEXT_PUBLIC_INSTALL_URL || "/docs/setup";
+const install =
+  process.env.NEXT_PUBLIC_INSTALL_URL ||
+  "https://developer.atlassian.com/console/install/75d6af5b-ea0d-4695-a2d2-8ef92a92053b?signature=AYABeMrX53pN0PaiXB74x1FYkxUAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2YKVmKwjG%2BFGpQxjcz6mVgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAzeP9pzST5r7mm%2FRgIBEIA7l1WgmN%2FoOgtV%2BLOYt7aAVippcrcRPO23rYMQddyI3fOLi%2Fv4dQZAaVi0wSVHiytxOzhfcAUDwUMahXYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH1iZg5t7qtk7ILwF3nZCz2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMa9RduWvOxY%2BKJEifAgEQgDviaZhYicx2TXfI6%2FY%2FObM9a6QqW4NGK6RzOcU704nXwiIIlWRSwIgcA%2F444iMbDBi4L5%2FXfM3wDfuSbAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbZ8zGERrBG8fAELUwd1s0EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0OsxFSI4IL2qEzjUCARCAOwsqHNO81HLAJU9kCCXoTiIWyLj56PybTj5%2FhP9v77nVg2jHtmpAcUsCHDYlCh%2FygKOVUiwdYtMOu4tiAgAAAAAMAAAQAAAAAAAAAAAAAAAAADq70CbbiFxeFvFgttdFLcT%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKLOhb9CyN%2FWoyzx1KD7U%2BHX%2FMq0SRk2LnhwzFFI4VcG7%2B4GuUYorzlap8XA%2FlbFnvi9cM5egCQed23mXdMvtWfubI%3D&product=confluence&product=jira";
 export default function Home({ mobile = false }: { mobile?: boolean }) {
   const { page, stack, replay } = useLandingMotion();
   const graphic = (
@@ -478,7 +480,7 @@ export default function Home({ mobile = false }: { mobile?: boolean }) {
         <small>Built for Atlassian Codegeist 2026</small>
         <h1 data-type><Typed delay={0}>The wise memory of every decision </Typed><em><Typed delay={924}>your team makes.</Typed></em></h1>
         <p data-reveal>Capture decisions in Confluence and Jira, connect them through the Teamwork Graph, and ask why in Rovo.</p>
-        <div className="actions"><a href={install}>Install Qeelnote ↗</a><a href="#demo">Explore the demo</a></div>
+        <div className="actions"><a href={install} target="_blank" rel="noopener noreferrer">Install Qeelnote ↗</a><a href="#demo">Explore the demo</a></div>
         <p className="pronunciation">/KEEL-note/ · From <i>Aqeel</i> (عقيل), meaning “wise.”</p>
         <div className="phone-art">{graphic}</div>
       </section>
@@ -540,7 +542,7 @@ export default function Home({ mobile = false }: { mobile?: boolean }) {
               </div>
             </div>
             <div className="border border-[#c9bfdc] border-solid content-stretch flex gap-[8px] items-center min-h-[44px] px-[14px] relative rounded-[8px] shrink-0">
-              <a href={install} className="[word-break:break-word] face-DM_Sans font-[700] leading-[20px] relative shrink-0 text-[#261d35] text-[length:14px] tracking-[0px] whitespace-nowrap"  style={{ fontVariationSettings: '"opsz" 14' }}>Install</a>
+              <a href={install} target="_blank" rel="noopener noreferrer" className="[word-break:break-word] face-DM_Sans font-[700] leading-[20px] relative shrink-0 text-[#261d35] text-[length:14px] tracking-[0px] whitespace-nowrap"  style={{ fontVariationSettings: '"opsz" 14' }}>Install</a>
               <div className="relative shrink-0 size-[16px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
               </div>
@@ -568,7 +570,7 @@ export default function Home({ mobile = false }: { mobile?: boolean }) {
               </div>
               <div data-reveal className="content-stretch flex gap-[12px] h-[76px] items-start pt-[28px] relative shrink-0 w-[577.094px]">
                 <div className="bg-[#4732b9] content-stretch flex gap-[10px] h-full items-center justify-center min-h-[48px] px-[20px] relative rounded-[8px] shrink-0">
-                  <a href={install} className="[word-break:break-word] face-DM_Sans font-[700] leading-[20px] relative shrink-0 text-[color:white] text-[length:14px] tracking-[0px] whitespace-nowrap"  style={{ fontVariationSettings: '"opsz" 14' }}>Install Qeelnote</a>
+                  <a href={install} target="_blank" rel="noopener noreferrer" className="[word-break:break-word] face-DM_Sans font-[700] leading-[20px] relative shrink-0 text-[color:white] text-[length:14px] tracking-[0px] whitespace-nowrap"  style={{ fontVariationSettings: '"opsz" 14' }}>Install Qeelnote</a>
                   <div className="relative shrink-0 size-[17px]">
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
                   </div>
@@ -722,9 +724,11 @@ export default function Home({ mobile = false }: { mobile?: boolean }) {
                               <p role="heading" aria-level={3} data-type className="[word-break:break-word] face-Space_Grotesk font-[700] leading-[37.5px] relative shrink-0 text-[#251b37] text-[30px] tracking-[-0.75px] whitespace-nowrap"><Typed delay={0}>Retire the free tier from February 1.</Typed></p>
                             </div>
                             <div className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0 w-full">
-                              <div className="[word-break:break-word] h-[48px] leading-[24px] relative shrink-0 text-[length:16px] tracking-[0px] w-full">
-                                <p className="absolute face-DM_Sans font-[400] left-0 text-[#53465f] top-0 whitespace-nowrap"  style={{ fontVariationSettings: '"opsz" 14' }}>{`Source: Q1 pricing sync · Confluence `}</p>
-                                <p className="absolute face-DM_Sans font-[600] left-0 text-[#563b9b] top-0 w-[429px]"  style={{ fontVariationSettings: '"opsz" 14' }}>· AI suggestion, 86% confidence</p>
+                              <div className="[word-break:break-word] min-h-[48px] leading-[24px] relative shrink-0 text-[length:16px] tracking-[0px] w-full">
+                                <p className="face-DM_Sans font-[400] text-[#53465f]" style={{ fontVariationSettings: '"opsz" 14' }}>
+                                  Source: Q1 pricing sync · Confluence{" "}
+                                  <span className="font-[600] text-[#563b9b]">· AI suggestion, 86% confidence</span>
+                                </p>
                               </div>
                             </div>
                             <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full">
