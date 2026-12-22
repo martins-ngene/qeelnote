@@ -1,7 +1,7 @@
 /**
  * Qeelnote Automated Review Gates (`npm run review:gates`)
  *
- * Enforces every review gate from AGENTS.md, docs/PLAN.md §11.5, and docs/checklists.md §14.2:
+ * Enforces every review gate from AGENTS.md and docs/checklists.md:
  * 1. No raw Cypher anywhere in src/ or scripts/
  * 2. No Teamwork Graph calls or imports in scanner or async extraction paths
  * 3. Teamwork Graph read calls execute exclusively via `asUser().requestTeamworkGraph` in `src/graph/`

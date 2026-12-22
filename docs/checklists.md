@@ -1,37 +1,29 @@
 # Qeelnote: Checklists
 
+A ticked item is in the code and covered by the automated tests or the review gates, or was done during the demo. An open item still needs work or a check by hand.
 
-### 14.1 Build quality
+## Build quality
+- [x] Backend calls check their input and return clear error codes
+- [x] Tests for status rules, the text filter, AI answers, review rules and the AI budget
+- [ ] Final review of the permission scopes
 
-- [ ] All resolvers validated; typed errors
-- [ ] Tests: status machine, pre-filter, extraction parsing, staleness rules, budget
-- [ ] `forge lint` clean; minimal scopes
+## Trust and privacy
+- [x] No decision becomes active without a person confirming it
+- [x] Source quotes on decisions are hidden from people who can't open the source
+- [x] AI suggestions are always labelled
+- [x] Only Forge LLMs, with no external network access declared
+- [ ] Source sentences in the suggestions inbox follow the reader's permissions
+- [ ] Settings can be changed by admins only
 
-### 14.2 Trust & privacy
+## QA on a fresh site
+- [ ] Install from the link
+- [ ] Scan, suggest, confirm, ask, conflict and review
+- [ ] A user without access to a page can't see a decision's quote from it
+- [ ] A page with 50 or more paragraphs stays within the budget
+- [ ] Empty screens on a new site
+- [ ] Light and dark themes
 
-- [ ] No decision is created without human confirmation
-- [ ] Qeelnote respects page permissions: users only see decisions whose sources they can view (check permissions on read)
-- [ ] AI-suggested content is always labelled
-- [ ] RoA eligible: only Forge LLMs, no external egress
-
-### 14.3 QA (fresh site)
-
-- [ ] Install from link
-- [ ] Scan, suggest, confirm, ask, conflict and stale paths
-- [ ] User without access to a source page can't see that decision's excerpt
-- [ ] Large page (50+ paragraphs) handled within budget
-- [ ] Empty states for a brand-new site
-- [ ] Light/dark themes
-
-### 14.4 Devpost submission
-
-- [ ] Title: Qeelnote
-- [ ] Category: Apps for Business Teams
-- [ ] Bonus prizes: Best apps with Teamwork Graph integration (+ Best Agents)
-- [ ] Install link + instructions + suggested demo questions
-- [ ] Explanation: Forge modules, Confluence + Jira + Rovo + Teamwork Graph (read + connector write)
-- [ ] YouTube link, screenshots
-- [ ] Built with: Forge, Rovo, Teamwork Graph API, graph:connector, Forge LLMs, Confluence, Jira
-
----
-
+## Devpost
+- [x] Demo video made
+- [ ] Video uploaded to YouTube
+- [ ] Project submitted

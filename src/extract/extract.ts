@@ -1,7 +1,7 @@
 /**
  * Lane B — Async LLM Extraction Consumer (`extract-queue`)
  *
- * Implements docs/PLAN.md §11.4 Extractor spec & docs/extraction-spec.md:
+ * Implements docs/extraction-spec.md:
  * - Calls Forge LLM (Haiku by default, zero external egress)
  * - Strictly parses & validates JSON output `[{statement, decidedBy?, decidedOn?, rationale?, confidence, excerpt}]`
  * - On parse/schema failure, retries ONCE with an explicit repair instruction, then drops safely

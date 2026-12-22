@@ -10,13 +10,13 @@ owner: Backend Lead
 - **Tagline:** The wise memory of every decision your team makes.
 - **Category:** Apps for Business Teams
 - **Bonus Prizes:** Best apps with Teamwork Graph integration (primary) · Best Agents
-- **Built With:** Atlassian Forge (`nodejs22.x`), Teamwork Graph API (`requestTeamworkGraph`), `graph:connector` (`@forge/teamwork-graph`), Rovo Agent & Actions, Forge LLMs (`@forge/llm` Claude Haiku), Forge SQL (`@forge/sql`), Forge KVS (`@forge/kvs`), Forge Events (`@forge/events`), Confluence, Jira
+- **Built With:** Atlassian Forge (`nodejs22.x`), Teamwork Graph API (`requestTeamworkGraph`), Rovo Agent & Actions, Forge LLMs (`@forge/llm` Claude Haiku), Forge SQL (`@forge/sql`), Forge KVS (`@forge/kvs`), Forge Events (`@forge/events`), Confluence, Jira
 
 ---
 
 ## One-Line Pitch
 
-> Qeelnote gives your organization a memory for its decisions: every one captured, connected through the Teamwork Graph, protected against cross-team contradictions, and answerable in Rovo.
+> Qeelnote gives your organization a memory for its decisions: every one captured, linked to teams and goals through the Teamwork Graph, protected against cross-team contradictions, and answerable in Rovo.
 
 ## Inspiration & Problem
 
@@ -30,16 +30,15 @@ Every business team — Marketing, Sales, Finance, HR, Legal, and Operations —
 
 1. **Capture anywhere work happens:** One-click **Record decision** from any Confluence page byline (`confluence:contentBylineItem`), any Jira work item (`jira:issuePanel`), or Rovo chat (`log-decision` action).
 2. **Discover with human-in-the-loop safety:** A scheduled/event-driven scanner (`scheduledTrigger` + Confluence update `trigger`) diffs changed paragraphs, runs a fast regex pre-filter for commitment language, and sends matching `<= 3,000`-token chunks to **Forge LLMs (Haiku)** via an async queue (`@forge/events`). Candidates appear in the **Suggestions Inbox** — nothing ever becomes an active decision without human confirmation.
-3. **Connect through the Teamwork Graph (Read + Write):**
-   - **Read (`api.asUser().requestTeamworkGraph()`):** Resolves the decider's Atlassian Team, suggests team stakeholders during capture, maps downstream Goals, Projects, and Jira Work Items in Decision Detail, and checks whether the decider is still in the owning team.
-   - **Write (`graph:connector`):** Pushes confirmed decisions (`atlassian:document` objects with workspace ACLs) back into the Teamwork Graph so Atlassian Search and Rovo can discover decisions as first-class organizational objects.
+3. **Connect through the Teamwork Graph:** Reads from the graph as the signed-in user (`api.asUser().requestTeamworkGraph()`). It resolves the decider's Atlassian Team, suggests team stakeholders during capture, maps downstream Goals, Projects, and Jira Work Items in Decision Detail, and checks whether the decider is still in the owning team.
+   Publishing decisions back to the graph is written but switched off, because `graph:connector` needs early access from Atlassian.
 4. **Protect against contradictions & staleness:** Automatically compares newly confirmed decisions against active decisions on the same topic or goal/project, opening side-by-side **Conflict Flags** (resolvable via *Supersede*, *Scope*, or *Dismiss*), and applies deterministic non-LLM staleness rules (overdue review dates, archived goals, decider left team, or superseded decisions still marked active).
-5. **Answer "Why?" in Rovo:** The **Ask Qeelnote** `rovo:agent` answers *"why"* questions with the Decision ID (`QN-12`), verbatim source link, decider, rationale, and scoped exceptions — strictly respecting `asUser` page/issue permissions.
+5. **Answer "Why?" in Rovo:** The **Ask Qeelnote** `rovo:agent` answers *"why"* questions with the Decision ID (`QN-12`), source link, decider, rationale, and scoped exceptions — strictly respecting `asUser` page/issue permissions.
 
 ## Runs on Atlassian Trust Posture
 
 - **Zero external egress:** No `remotes`, no external `fetch` permissions, and no third-party LLM keys. Compute, relational/KVS storage, queuing, and AI inference stay 100% on Atlassian Forge.
-- **Permission-safe reads:** Every read resolver and Rovo action verifies `asUser` view access to underlying Confluence pages and Jira issues before exposing excerpts.
+- **Permission-safe reads:** Decisions shown in the app or returned by the Rovo agent hide their source excerpt when the reader can't open the underlying Confluence page or Jira issue.
 
 ## Suggested Demo Questions for Judges (Northwind Travel Site)
 

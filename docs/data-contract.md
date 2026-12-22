@@ -1,7 +1,6 @@
-# Qeelnote: Data Contract (v0.9, M0/M1 Draft)
+# Qeelnote: Data Contract (v1.0)
 
-The single source of truth for every resolver (UI ↔ backend) and every Forge action (Rovo).
-**Freeze v1 at the end of M1** after M0 spikes confirm Teamwork Graph query keys, `graph:connector` EAP behavior, and Forge SQL/KVS limits. Any change after freeze must be recorded here *before* code changes.
+Every call between the screens and the backend, and every Rovo action, as the app has them today. The types are in `src/registry/types.ts` and the calls in `src/registry/resolvers.ts`. Record any change here before changing the code.
 
 ## Conventions
 - **Names:** `camelCase` resolver keys (`@forge/bridge` `invoke(key, payload)`); `kebab-case` action keys (matching `manifest.yml`).
@@ -9,7 +8,7 @@ The single source of truth for every resolver (UI ↔ backend) and every Forge a
 - **Timestamps & IDs:** ISO-8601 UTC strings (`YYYY-MM-DDTHH:mm:ss.sssZ`). Decision IDs follow `QN-<number>`.
 - **Trust & permissions invariants:**
   1. Nothing becomes an `active` `Decision` without an explicit human confirmation action (`confirmSuggestion` or manual `recordDecision`).
-  2. Read resolvers check source page/issue view permissions for the calling user (`asUser`) before returning source excerpts.
+  2. Calls that return decisions check that the calling user can view the source (`asUser`) before returning its excerpt. Calls that return suggestions don't make this check yet.
   3. TWG context is fetched separately via `getDecisionContext` (`asUser`) so Decision Detail loads fast and never calls TWG from background jobs.
 
 ## Shared Domain Types
@@ -81,8 +80,20 @@ export interface DecisionDTO {
   sources: DecisionSourceDTO[];
   links: DecisionLinkDTO[];
   stakeholders: StakeholderDTO[];
+  history?: DecisionHistoryEntryDTO[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface DecisionHistoryEntryDTO {
+  id: string;
+  decisionId: string;
+  actorAccountId: string;
+  action: 'created' | 'confirmed' | 'updated' | 'superseded' | 'reversed' | 'marked_stale' | 'reviewed' | 'scoped';
+  fromStatus?: DecisionStatus;
+  toStatus: DecisionStatus;
+  note?: string;
+  createdAt: string;
 }
 
 export interface SuggestionDTO {
@@ -91,10 +102,12 @@ export interface SuggestionDTO {
   sourceAri: string;
   sourceUrl: string;
   sourceTitle: string;
+  spaceOrProject?: string;
   contentVersion: string;
   proposedStatement: string;
   proposedRationale?: string;
   proposedOwnerAccountId?: string;
+  proposedDate?: string;
   excerpt: string;
   confidence: number; // 0.7..1.0
   status: SuggestionStatus;
@@ -145,6 +158,11 @@ export interface DecisionGraphContextDTO {
 | `getSettings` | `{}` | `{ spaceKeys: string[], projectKeys: string[], scanFrequency: 'hourly' \| 'every_6h' \| 'daily', defaultReviewCadenceDays: number, dailyTokenBudget: number, budgetUsedToday: number, budgetPaused: boolean, lastScanAt?: string }` | `PERMISSION_DENIED` | S8 |
 | `updateSettings` | `{ spaceKeys: string[], projectKeys: string[], scanFrequency: 'hourly' \| 'every_6h' \| 'daily', defaultReviewCadenceDays: number, dailyTokenBudget: number }` | `{ savedAt: string }` | `VALIDATION_ERROR`, `PERMISSION_DENIED` | S8 |
 | `triggerManualScan` | `{ spaceKey?: string, projectKey?: string }` | `{ enqueuedChunks: number, skippedByPreFilter: number, budgetPaused: boolean }` | `BUDGET_EXCEEDED`, `PERMISSION_DENIED` | S3, S8 |
+| `exportDecisionsCsv` | `{ spaceOrProject?: string, status?: DecisionStatus[] }` | `{ filename: string, csv: string, rowCount: number }`, up to 100 decisions | — | S1 |
+| `generateWeeklyDigest` | `{ spaceKey: string, publishToConfluence?: boolean, parentPageId?: string }` | `{ spaceKey: string, title: string, markdown: string, storageXhtml: string, publishedPageId?: string, publishedPageUrl?: string, counts: { newDecisions: number, superseded: number, stale: number, openConflicts: number } }` | `VALIDATION_ERROR`, `NOT_FOUND` | S8 |
+| `getSpaceHealthScore` | `{ spaceOrProject: string }` | `{ spaceOrProject: string, score: number, grade: 'healthy' \| 'attention' \| 'at_risk', metrics: { totalActive: number, staleCount: number, openConflictCount: number, withRationaleRatio: number, withReviewDateRatio: number } }` | — | Not shown on a screen |
+
+`scanFrequency` is saved by `updateSettings`, but the scheduled scan runs every hour whatever its value.
 
 ## Actions (Rovo Agent: `ask-qeelnote`)
 
@@ -158,4 +176,5 @@ export interface DecisionGraphContextDTO {
 | Version | Date | Change | By |
 |---|---|---|---|
 | v0 | Nov 25, 2026 | Skeleton created | Team |
-| v0.9 | Nov 25, 2026 | Populated M0/M1 draft DTOs, S1–S8 resolvers, and Rovo actions from `PLAN.md` | Martins Ngene |
+| v0.9 | Nov 25, 2026 | Populated M0/M1 draft DTOs, S1–S8 resolvers, and Rovo actions from the product plan | Martins Ngene |
+| v1.0 | Dec 22, 2026 | Matched to the finished app: added three calls, decision history, and extra suggestion fields | Martins Ngene |

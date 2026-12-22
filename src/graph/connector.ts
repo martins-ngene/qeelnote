@@ -8,7 +8,7 @@
  * 1. NEVER pushes `proposed` decisions or unconfirmed AI suggestions.
  * 2. Attaches workspace/stakeholder ACL `permissions` (`accessControls`) on every object.
  * 3. Gracefully falls back (without breaking human confirmation) if `graph:connector`
- *    EAP is not enabled on the host site (docs/PLAN.md §16 Risk #1).
+ *    EAP is not enabled on the host site (docs/twg-queries.md).
  */
 
 import type { types as TwgTypes } from '@forge/teamwork-graph';

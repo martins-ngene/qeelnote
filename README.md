@@ -11,8 +11,6 @@ Atlassian Forge app for [Codegeist 2026](https://codegeist2026.devpost.com/).
 | Website | [qeelnote.xyz](https://qeelnote.xyz) |
 | Deadline | Dec 22, 2026, 12:00 PM PT (9:00 PM WAT) |
 
-![architecture](docs/diagrams/qeelnote-1-architecture.png)
-
 ## What it does
 Qeelnote keeps a team's decisions in one register inside Confluence, and warns people when a new decision conflicts with an old one.
 
@@ -23,25 +21,20 @@ Qeelnote keeps a team's decisions in one register inside Confluence, and warns p
 
 It also has a Confluence byline item, a Jira issue panel, and an Ask Qeelnote agent for Rovo. AI calls use Forge LLMs, and the app declares no external network access.
 
-## Start here
-1. [docs/PLAN.md](docs/PLAN.md): full product and build plan
-2. [docs/milestones.md](docs/milestones.md): original milestone plan, M0–M6
-3. [AGENTS.md](AGENTS.md): rules for coding agents (and humans)
-4. [docs/forge-facts.md](docs/forge-facts.md): platform facts and spike results
-
 ## Docs
 | File | What's in it |
 |---|---|
-| [PLAN.md](docs/PLAN.md) | Everything: problem, features, architecture, roles, delegation, milestones, risks |
-| [milestones.md](docs/milestones.md) | M0–M6 exit criteria |
-| [data-model.md](docs/data-model.md) | Entities, fields, status machines |
-| [data-contract.md](docs/data-contract.md) | Resolver and action schemas |
-| [screens.md](docs/screens.md) | Screen list and UX principles |
-| [design-spec.md](docs/design-spec.md) | Tokens, components, states (Designer) |
-| [extraction-spec.md](docs/extraction-spec.md) | Spec |
-| [twg-queries.md](docs/twg-queries.md) | Spec |
-| [checklists.md](docs/checklists.md) | Build, security, QA, Devpost checklists |
-| [diagrams/](docs/diagrams) | PNGs + Mermaid sources |
+| [OVERVIEW.md](docs/OVERVIEW.md) | Start here: what the app does, how it works, and its limits |
+| [screens.md](docs/screens.md) | Every screen and where to find it |
+| [extraction-spec.md](docs/extraction-spec.md) | Scanning, AI extraction, conflicts and review rules |
+| [twg-queries.md](docs/twg-queries.md) | How the Teamwork Graph is used |
+| [data-model.md](docs/data-model.md) | What is stored |
+| [data-contract.md](docs/data-contract.md) | Backend calls and Rovo actions |
+| [design-spec.md](docs/design-spec.md) | Design rules and styles |
+| [forge-facts.md](docs/forge-facts.md) | Platform rules and current setup |
+| [milestones.md](docs/milestones.md) | What is done and what is open |
+| [checklists.md](docs/checklists.md) | Build, trust, QA and submission checks |
+| [AGENTS.md](AGENTS.md) | Rules for coding agents and people working on the code |
 
 ## Status
 - [x] M0 Setup: the Forge app is registered and running in Confluence and Jira

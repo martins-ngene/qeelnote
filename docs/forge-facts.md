@@ -1,19 +1,31 @@
-# Forge & Atlassian platform facts
+# Forge and Atlassian Platform Facts
 
-Verified against Atlassian developer docs on Nov 25, 2026. **Add every spike result from M0 here.** Agents must read this before writing Forge code.
+Platform rules that shaped Qeelnote, checked against Atlassian's developer documentation on Nov 25, 2026. Read this before changing Forge code, and check the current documentation too, because Preview features change.
 
-**Important platform facts (checked Nov 25, 2026):**
+## Platform rules
 
-- The Teamwork Graph API is GraphQL, read-only, and in Preview. It **always runs as the current user**. In the backend use `api.asUser().requestTeamworkGraph()`; in the UI use `requestTeamworkGraph()` from `@forge/bridge`.
-- **Therefore:** the scheduled scanner uses Confluence and Jira REST as the app. Teamwork Graph context is loaded when a user views a decision or asks the agent.
-- New apps can't send raw Cypher. Use **curated queries** (no registration, at most 25 rows per page) or **persisted Cypher queries** (registered ahead of time, called by key with parameters).
+- The Teamwork Graph API is GraphQL, read-only and in Preview. It **always runs as the current user**.
+- New apps can't send raw Cypher. Use curated queries, or persisted queries registered ahead of time.
+- Curated queries return at most 25 rows per page.
 - Teamwork Graph scopes follow `read:graph:<object>:<product>`.
-- The `graph:connector` module (SDK `@forge/teamwork-graph`) is in EAP. Connector data is pushed in bulk with permissions/ACLs. Data ingested this way may **not** be queryable through the Teamwork Graph API, but can appear in Atlassian experiences such as search. Confirm in M0.
-- Forge LLMs aren't enabled by default and have no free credits. Indicative costs per 1M tokens: Haiku 4.5 $1 in / $5 out; Sonnet 4.5 $3 / $15.
+- The `graph:connector` module, which writes to the graph, is in Atlassian's early access program.
+- Forge LLMs have to be enabled for an app, and their use is billed.
 
+## What this means in Qeelnote
 
-## Spike results (fill in during M0)
+| Rule | How the app handles it |
+|---|---|
+| Graph queries run as the user | The scanner uses Confluence and Jira REST as the app. The graph is read only when a person opens something |
+| AI calls take time | They run from a queue, outside the page request |
+| AI use is billed | A cheap text filter runs first, and there is a daily token limit |
+| The connector needs early access | The module is commented out, and the app works without it |
 
-| Spike | Result | Date | Who |
-|---|---|---|---|
-| | | | |
+## Current setup
+
+| Item | State |
+|---|---|
+| Forge LLMs | In use, for extraction and conflict checks |
+| Forge KVS | In use. It is the main store |
+| Forge SQL | In use, as a copy of decisions and sources |
+| `graph:connector` | Switched off |
+| Persisted Teamwork Graph queries | Not registered. Curated queries are used |

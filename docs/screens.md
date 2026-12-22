@@ -1,28 +1,19 @@
-# Qeelnote: Screens & UX
+# Qeelnote: Screens
 
-![screens](diagrams/qeelnote-4-screens.png)
+The screens live in `static/` and use live data from the backend.
 
+| Screen | Where to find it | What it shows |
+|---|---|---|
+| S1 Register and Timeline | Confluence, **Apps**, **Qeelnote Decisions** | Search, filters, all decisions as a list or by date, and CSV export |
+| S2 Decision detail | Open any decision | Statement, why it was decided, alternatives, sources, people and links, impact and history |
+| S3 Suggestions | Tab in Qeelnote Decisions | AI suggestions with their source sentence and match percentage, to confirm, edit or dismiss, and **Scan now** |
+| S4 Conflicts and Needs review | Tabs in Qeelnote Decisions | Conflicting decisions side by side, and decisions that may be out of date |
+| S5 Decisions byline | Under the title of a Confluence page | Decisions and suggestions from that page |
+| S6 Record decision | From the register, a page or a work item | A form with five templates, topics and suggested people |
+| S7 Qeelnote Decisions panel | On a Jira work item | Decisions linked to that work item |
+| S8 Settings | Tab in Qeelnote Decisions | Spaces and projects to scan, review period, daily AI budget and the weekly digest preview |
+| Rovo | Rovo Chat, **Ask Qeelnote** | Answers with the decision and its source |
 
+The five templates are Pricing & Packaging, Policy (HR & People), Vendor Choice, Hiring & Org Structure, and Finance & Legal Approval.
 
-| Screen | Module | Key elements | Priority |
-|---|---|---|---|
-| S1 Decision Register | confluence:globalPage | Search bar, filter chips, list/timeline toggle, status pills, "Record decision" button | Must |
-| S2 Decision Detail | in S1 | Statement (large), rationale, alternatives, decider + team, sources with excerpts, "Impact" (goals, projects, work items from TWG), history | Must |
-| S3 Suggestions Inbox | in S1 | Cards: excerpt with highlighted sentence, source, confidence, Confirm / Edit / Dismiss | Must |
-| S4 Conflicts & Stale | in S1 | Side-by-side compare, reason, Resolve (supersede / scope / dismiss) | Must (conflicts) / Should (stale) |
-| S5 Byline item | confluence:contentBylineItem | "3 decisions · 1 suggested" → popover list | Must |
-| S6 Record Decision modal | from S1, S5, S7 | Guided form; template picker; topic autocomplete; stakeholder suggestions from TWG | Must |
-| S7 Jira Issue Panel | jira:issuePanel | Decisions that affect this work item + record button | Must |
-| S8 Settings | in S1 | Scan scope, frequency, review cadence, LLM budget meter | Must |
-| Rovo | rovo:agent | Answers with decision cards and links | Must |
-
-**Design principles (business users, not developers):**
-
-- Plain language everywhere. "Decision", not "record" or "entity".
-- The decision statement is the hero. Everything else supports it.
-- Sources are always one click away. Trust comes from showing where something came from.
-- AI suggestions are clearly labelled and never look like confirmed decisions.
-- Calm, document-like layout; Atlassian Design System tokens; light and dark themes.
-
----
-
+See [design-spec.md](design-spec.md) for the design rules.

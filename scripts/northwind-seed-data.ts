@@ -6,10 +6,10 @@
  *
  * Contains 12 realistic business decisions embedded in multi-paragraph Confluence pages
  * and Jira work-item comments, including 2 planted cross-team contradictions:
- *   1. Free Tier Contradiction (Main Demo Flow, docs/PLAN.md §7):
+ *   1. Free Tier Contradiction (Main Demo Flow):
  *      - SALES ("NGO & Humanitarian Travel Program"): "Sales agreed to keep a free tier for registered NGOs with up to 15 travelers."
  *      - MKT ("Q1 Self-Serve Pricing Sync"): "We will drop the free tier from Feb 1 across all self-serve plans."
- *   2. Q1 Discount Contradiction (Problem Statement, docs/PLAN.md §1):
+ *   2. Q1 Discount Contradiction (Problem Statement):
  *      - MKT ("Q1 Campaign & Promotions Guardrails"): "Decision: We will offer no discounts in Q1 so our new baseline pricing holds."
  *      - SALES ("Q1 Enterprise Closing Playbook"): "We approved a 20% discount for annual deals signed before March 31."
  */

@@ -189,7 +189,7 @@ export async function ensureForgeSqlSchema(
     schemaInitialized = true;
     return true;
   } catch {
-    // Forge SQL may not be provisioned yet on a fresh dev/judge site (see docs/PLAN.md §8);
+    // Forge SQL may not be provisioned yet on a fresh dev/judge site (see docs/data-model.md);
     // callers fall back gracefully to the KVS-backed repository adapter.
     return false;
   }

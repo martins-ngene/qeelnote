@@ -1,5 +1,7 @@
 # Qeelnote — Backend ↔ Frontend Engineering Handshake (`HANDSHAKE.md`)
 
+> **Status:** the screens and website described here are built. This guide explains how they connect to the backend. For what the app does today, see [docs/OVERVIEW.md](docs/OVERVIEW.md).
+
 Everything the **Frontend Engineer (FE)** needs to build and wire the three Forge Custom UI apps (`static/register-ui`, `static/byline-ui`, `static/panel-ui`) and the `qeelnote.xyz` website (`site/`) against the completed Qeelnote backend.
 
 ---
@@ -11,7 +13,7 @@ Per [AGENTS.md](AGENTS.md), each lane owns its own directory so backend and fron
 ```text
 qeelnote/
 ├── AGENTS.md                       # Team rules, lane boundaries, review gates (Human-owned)
-├── docs/                           # Product plan, frozen data contract, design spec (Human-owned)
+├── docs/                           # Overview, data contract, design spec (Human-owned)
 ├── TODO.md                         # Shared BE / FE / DS checklist (Git-tracked)
 ├── HANDSHAKE.md                    # This integration reference (Git-tracked)
 ├── src/
@@ -246,6 +248,6 @@ npm run verify          # Runs tsc --noEmit, Vitest unit/e2e tests, and all 8 re
 npm run seed:dry-run    # Validates the 12 Northwind Travel decisions + 2 planted contradictions
 ```
 
-**Frontend Review Gate Reminders (Section 11.5 of `docs/PLAN.md`):**
+**Frontend Review Gate Reminders (see [AGENTS.md](AGENTS.md)):**
 - Never ship hardcoded fake suggestions or a fake `"demo mode"` in `static/*` — judges penalize mocked demos, and our real scanner + Northwind seed data (`npm run seed:northwind`) exercises the full pipeline end-to-end.
 - Never embed raw Cypher strings anywhere in `static/*` (if calling `requestTeamworkGraph` from `@forge/bridge`, use curated GraphQL fields only, or simply call the backend's `getDecisionContext` / `suggestStakeholders` resolvers).

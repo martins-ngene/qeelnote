@@ -1,7 +1,7 @@
 /**
  * Lane B — Scheduled & Product-Event Content Scanner (`asApp` REST ONLY, NEVER Teamwork Graph)
  *
- * Implements docs/PLAN.md §11.4 Scanner spec:
+ * Implements docs/extraction-spec.md:
  * - Reads per-space and per-project cursor (last scan ISO timestamp) from KVS
  * - Fetches Confluence pages & Jira comments updated since cursor via REST asApp
  * - Diffs changed paragraphs, chunks to <= 3,000 tokens, applies regex pre-filter
