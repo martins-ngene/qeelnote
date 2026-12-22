@@ -135,6 +135,65 @@ describe('Lane B: Scanner Cursor Handling & Daily Budget Stop', () => {
     });
     expect(res3.budgetPaused).toBe(true);
   });
+
+  it('only uses storage keys that Forge KVS accepts for pages and Jira comments', async () => {
+    const forgeKeyPattern = /^(?!\s+$)[a-zA-Z0-9:._\s\-#]+$/;
+    const usedKeys: string[] = [];
+    class RecordingStore extends InMemoryKeyValueStore {
+      async get<T>(key: string): Promise<T | undefined> {
+        usedKeys.push(key);
+        return super.get<T>(key);
+      }
+      async set<T>(key: string, value: T): Promise<void> {
+        usedKeys.push(key);
+        return super.set(key, value);
+      }
+    }
+    const kv = new RecordingStore();
+    const repo = new KvsDecisionRepository(kv);
+    await repo.updateSettings({
+      spaceKeys: ['MKT'],
+      projectKeys: ['PAY'],
+      scanFrequency: 'every_6h',
+      defaultReviewCadenceDays: 90,
+      dailyTokenBudget: 5000
+    });
+
+    const item = {
+      sourceUrl: 'https://northwind.atlassian.net/source',
+      sourceTitle: 'Pricing Sync',
+      contentVersion: '1',
+      updatedAt: '2026-11-25T10:00:00.000Z',
+      bodyTextOrHtml: 'We will drop the free tier from Feb 1.'
+    };
+    const res = await runConfiguredScan({
+      repo,
+      kv,
+      contentAdapter: {
+        fetchUpdatedSpacePages: async () => [
+          {
+            ...item,
+            sourceType: 'confluence_page',
+            sourceAri: 'ari:cloud:confluence::page/501',
+            spaceOrProject: 'MKT'
+          }
+        ],
+        fetchUpdatedProjectComments: async () => [
+          {
+            ...item,
+            sourceType: 'jira_comment',
+            sourceAri: 'ari:cloud:jira::comment/PAY-1/10001',
+            spaceOrProject: 'PAY'
+          }
+        ]
+      },
+      queuePusher: { pushChunks: async () => {} }
+    });
+
+    expect(res.scannedItems).toBe(2);
+    expect(usedKeys.filter((key) => key.includes('content-hashes'))).not.toHaveLength(0);
+    expect(usedKeys.filter((key) => !forgeKeyPattern.test(key))).toEqual([]);
+  });
 });
 
 describe('Lane B: LLM Extractor Repair Retry, Validation & Conflict Checker', () => {

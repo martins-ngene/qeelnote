@@ -273,7 +273,9 @@ export class ForgeAsAppRestContentAdapter implements ContentSourceAdapter {
 const CURSOR_KEYS = {
   space: (spaceKey: string) => `qeelnote:cursor:space:${spaceKey.toUpperCase()}`,
   project: (projectKey: string) => `qeelnote:cursor:project:${projectKey.toUpperCase()}`,
-  contentHashes: (sourceAri: string) => `qeelnote:content-hashes:${sourceAri}`
+  contentHashes: (sourceAri: string) =>
+    // Forge KVS rejects keys containing characters such as "/", which ARIs include
+    `qeelnote:content-hashes:${sourceAri.replace(/[^a-zA-Z0-9:._-]/g, ':')}`
 } as const;
 
 export interface RunScanDependencies {
